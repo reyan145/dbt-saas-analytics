@@ -4,7 +4,9 @@
 This project builds a SaaS user retention and feature adoption analytics pipeline using dbt + BigQuery.
 
 ## Project Structure
-```dbt-saas-analytics/
+
+```text
+dbt-saas-analytics/
 ├── models/
 │   ├── staging/              # Clean, renamed raw data (views)
 │   │   ├── users/
@@ -31,8 +33,8 @@ This project builds a SaaS user retention and feature adoption analytics pipelin
 ├── tests/                    # Singular data tests
 │   └── test_no_null_user_ids.sql
 ├── dbt_project.yml
-└── README.md```
-
+└── README.md
+```
 
 ## Key Features
 - **Incremental models** for daily active users
@@ -54,18 +56,20 @@ Click the image or [here](https://datastudio.google.com/reporting/91ae7fc7-3a0e-
 - **Git** (version control)
 
 ## How to Run
+
 ```bash
 dbt deps
 dbt seed
 dbt run
 dbt test
 dbt docs generate && dbt docs serve
+```
 
-Data Sources
+## Data Sources
 Synthetic SaaS data with 1,000 users, ~50,000 events, and realistic plan distributions.
 
-Author
+## Author
 Quazi Aritra Reyan
 
-License
+## License
 MIT
