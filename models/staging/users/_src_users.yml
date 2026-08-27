@@ -1,0 +1,8 @@
+sources:
+  - name: saas
+    database: dbt-saas-analytics
+    schema: saas_analytics
+    tables:
+      - name: users
+      - name: events
+      - name: subscriptions

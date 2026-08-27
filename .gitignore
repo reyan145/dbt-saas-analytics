@@ -1,0 +1,50 @@
+# dbt
+target/
+dbt_modules/
+dbt_packages/
+logs/
+
+# Python / Virtual Environment
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+ENV/
+env/
+dbt-env/
+dbt-saas-env/          # ← Your virtual environment
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+.env
+*.log
+
+# Backup
+users_backup/users_backup/
+dbt-saas-env/
+dbt-saas-env/
+users_backup/
+target/
+logs/
+dbt_packages/
+__pycache__/
+.vscode/
+dbt-saas-env/
+users_backup/
+target/
+logs/
+dbt_packages/
+__pycache__/
+.vscode/

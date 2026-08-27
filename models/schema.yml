@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: "Staged user data"
+    columns:
+      - name: user_id
+        description: "Unique identifier"
+      - name: email
+        description: "User's email address"
+      - name: signup_date
+        description: "Date the user signed up"
+      - name: plan_type
+        description: "Subscription plan"
+      - name: company_size
+        description: "Company size"
+
+  - name: stg_events
+    description: "Staged event data"
+    columns:
+      - name: event_id
+        description: "Unique identifier"
+      - name: user_id
+        description: "User who performed the event"
+      - name: event_date
+        description: "Date the event occurred"
+      - name: event_type
+        description: "Type of event"
+      - name: feature_name
+        description: "Feature used"
+
+  - name: stg_subscriptions
+    description: "Staged subscription data"
+    columns:
+      - name: subscription_id
+        description: "Unique identifier"
+      - name: user_id
+        description: "User associated"
+      - name: plan
+        description: "Subscription plan"
+      - name: start_date
+        description: "Start date"
+      - name: end_date
+        description: "End date"
+      - name: status
+        description: "Status"
+
+  - name: int_user_activity
+    description: "Aggregated user activity metrics"
+    columns:
+      - name: user_id
+        description: "Unique identifier"
+      - name: signup_date
+        description: "Signup date"
+      - name: plan_type
+        description: "Plan type"
+      - name: company_size
+        description: "Company size"
+      - name: total_events
+        description: "Total events"
+      - name: active_days
+        description: "Days with activity"
+      - name: first_active_date
+        description: "First activity date"
+      - name: last_active_date
+        description: "Last activity date"
+      - name: days_active
+        description: "Total days active"
+
+  - name: dim_users
+    description: "User dimension table"
+    columns:
+      - name: user_id
+        description: "Unique identifier"
+      - name: email
+        description: "Email"
+      - name: signup_date
+        description: "Signup date"
+      - name: plan_type
+        description: "Plan type"
+      - name: company_size
+        description: "Company size"
+      - name: is_active_last_30_days
+        description: "Active in last 30 days"
+      - name: days_active
+        description: "Total days active"
+
+  - name: fct_daily_active_users
+    description: "Daily active users fact table"
+    columns:
+      - name: event_date
+        description: "Date"
+      - name: user_id
+        description: "User"
+      - name: event_type
+        description: "Event type"
+      - name: feature_name
+        description: "Feature used"
+      - name: plan_type
+        description: "Plan type"
+      - name: company_size
+        description: "Company size"
+
+  - name: fct_daily_new_users
+    description: "Daily new users fact table"
+    columns:
+      - name: date_day
+        description: "Date"
+      - name: plan_type
+        description: "Plan type"
+      - name: company_size
+        description: "Company size"
+      - name: new_users
+        description: "Number of new users"
+
+  - name: fct_dashboard_metrics
+    description: "Aggregated daily metrics for the dashboard"
+    columns:
+      - name: date_day
+        description: "Date"
+      - name: plan_type
+        description: "Subscription plan"
+      - name: company_size
+        description: "Company size"
+      - name: active_users
+        description: "Number of unique active users on that day"
+      - name: total_events
+        description: "Total events on that day"
+      - name: new_users
+        description: "Number of new users on that day"
+      - name: active_rate
+        description: "Percentage of users who were active on that day"
+
+  - name: dim_date
+    description: "Date dimension table"
+    columns:
+      - name: date_day
+        description: "Date"
+      - name: year
+        description: "Year"
+      - name: month
+        description: "Month"
+      - name: quarter
+        description: "Quarter"
+      - name: month_start
+        description: "First day of the month"
