@@ -20,7 +20,7 @@ venv/
 ENV/
 env/
 dbt-env/
-dbt-saas-env/          # ← Your virtual environment
+dbt-saas-env/
 
 # IDE / OS
 .vscode/
@@ -31,20 +31,6 @@ dbt-saas-env/          # ← Your virtual environment
 .env
 *.log
 
-# Backup
-users_backup/users_backup/
-dbt-saas-env/
-dbt-saas-env/
+# Local credentials & backups
+profiles.yml
 users_backup/
-target/
-logs/
-dbt_packages/
-__pycache__/
-.vscode/
-dbt-saas-env/
-users_backup/
-target/
-logs/
-dbt_packages/
-__pycache__/
-.vscode/

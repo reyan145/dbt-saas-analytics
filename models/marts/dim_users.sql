@@ -5,7 +5,7 @@ with users as (
 active_users as (
     select distinct user_id
     from {{ ref('fct_daily_active_users') }}
-    where event_date >= current_date - interval '30' day
+    where event_date >= date_sub(current_date(), interval 30 day)
 ),
 
 user_activity as (

@@ -1,11 +1,9 @@
 with users as (
     select * from {{ ref('stg_users') }}
 ),
+
 events as (
     select * from {{ ref('stg_events') }}
-),
-subscriptions as (
-    select * from {{ ref('stg_subscriptions') }}
 )
 
 select
@@ -20,4 +18,4 @@ select
     date_diff(max(events.event_date), users.signup_date, day) as days_active
 from users
 left join events using (user_id)
-group by 1,2,3,4
+group by 1, 2, 3, 4

@@ -1,0 +1,14 @@
+# Copy this entry into ~/.dbt/profiles.yml and replace the placeholder values.
+# Authenticate locally with: gcloud auth application-default login
+
+dbt_saas_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: your-gcp-project-id
+      dataset: saas_analytics
+      location: US
+      priority: interactive
+      threads: 4

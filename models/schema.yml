@@ -2,145 +2,233 @@ version: 2
 
 models:
   - name: stg_users
-    description: "Staged user data"
+    description: "Staged user signup records with normalized signup_date."
     columns:
       - name: user_id
-        description: "Unique identifier"
+        description: "Unique identifier for each user."
+        data_tests:
+          - unique
+          - not_null
       - name: email
-        description: "User's email address"
+        description: "User's email address."
+        data_tests:
+          - unique
+          - not_null
+      - name: signup_timestamp
+        description: "Timestamp when the user signed up."
+        data_tests:
+          - not_null
       - name: signup_date
-        description: "Date the user signed up"
+        description: "Date when the user signed up."
+        data_tests:
+          - not_null
       - name: plan_type
-        description: "Subscription plan"
+        description: "Subscription tier assigned to the user."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['free', 'pro', 'enterprise']
       - name: company_size
-        description: "Company size"
+        description: "Company size segment."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['small', 'medium', 'large']
 
   - name: stg_events
-    description: "Staged event data"
+    description: "Staged product usage events with normalized event_date."
     columns:
       - name: event_id
-        description: "Unique identifier"
+        description: "Unique identifier for each event."
+        data_tests:
+          - unique
+          - not_null
       - name: user_id
-        description: "User who performed the event"
+        description: "User who performed the event."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: event_timestamp
+        description: "Timestamp when the event occurred."
+        data_tests:
+          - not_null
       - name: event_date
-        description: "Date the event occurred"
+        description: "Date when the event occurred."
+        data_tests:
+          - not_null
       - name: event_type
-        description: "Type of event"
+        description: "Action type (e.g., login, click, report_export, logout, feature_use)."
+        data_tests:
+          - not_null
       - name: feature_name
-        description: "Feature used"
+        description: "Product feature used during the event."
+        data_tests:
+          - not_null
 
   - name: stg_subscriptions
-    description: "Staged subscription data"
+    description: "Staged subscription lifecycle records."
     columns:
       - name: subscription_id
-        description: "Unique identifier"
+        description: "Unique identifier for each subscription period."
+        data_tests:
+          - unique
+          - not_null
       - name: user_id
-        description: "User associated"
+        description: "User associated with the subscription."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
       - name: plan
-        description: "Subscription plan"
+        description: "Subscription plan tier."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['free', 'pro', 'enterprise']
       - name: start_date
-        description: "Start date"
+        description: "Start timestamp of the subscription period."
+        data_tests:
+          - not_null
       - name: end_date
-        description: "End date"
+        description: "End timestamp of the subscription period (null if active)."
       - name: status
-        description: "Status"
+        description: "Subscription status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'cancelled', 'expired']
 
   - name: int_user_activity
-    description: "Aggregated user activity metrics"
+    description: "User-level aggregated activity metrics joining users and events."
     columns:
       - name: user_id
-        description: "Unique identifier"
+        description: "Unique identifier for each user."
+        data_tests:
+          - unique
+          - not_null
       - name: signup_date
-        description: "Signup date"
+        description: "Date the user signed up."
+        data_tests:
+          - not_null
       - name: plan_type
-        description: "Plan type"
+        description: "Subscription plan tier."
       - name: company_size
-        description: "Company size"
+        description: "Company size segment."
       - name: total_events
-        description: "Total events"
+        description: "Total number of events recorded for the user."
+        data_tests:
+          - not_null
       - name: active_days
-        description: "Days with activity"
+        description: "Count of distinct days on which the user triggered at least one event."
+        data_tests:
+          - not_null
       - name: first_active_date
-        description: "First activity date"
+        description: "Date of the user's first recorded event."
       - name: last_active_date
-        description: "Last activity date"
+        description: "Date of the user's most recent recorded event."
       - name: days_active
-        description: "Total days active"
+        description: "Number of days elapsed between signup_date and last_active_date."
 
   - name: dim_users
-    description: "User dimension table"
+    description: "User dimension table enriched with recent activity flags."
     columns:
       - name: user_id
-        description: "Unique identifier"
+        description: "Unique identifier for each user."
+        data_tests:
+          - unique
+          - not_null
       - name: email
-        description: "Email"
+        description: "User's email address."
+        data_tests:
+          - not_null
       - name: signup_date
-        description: "Signup date"
+        description: "Date the user signed up."
+        data_tests:
+          - not_null
       - name: plan_type
-        description: "Plan type"
+        description: "Subscription plan tier."
       - name: company_size
-        description: "Company size"
+        description: "Company size segment."
       - name: is_active_last_30_days
-        description: "Active in last 30 days"
+        description: "Boolean indicating whether the user had any event in the last 30 days."
+        data_tests:
+          - not_null
       - name: days_active
-        description: "Total days active"
-
-  - name: fct_daily_active_users
-    description: "Daily active users fact table"
-    columns:
-      - name: event_date
-        description: "Date"
-      - name: user_id
-        description: "User"
-      - name: event_type
-        description: "Event type"
-      - name: feature_name
-        description: "Feature used"
-      - name: plan_type
-        description: "Plan type"
-      - name: company_size
-        description: "Company size"
-
-  - name: fct_daily_new_users
-    description: "Daily new users fact table"
-    columns:
-      - name: date_day
-        description: "Date"
-      - name: plan_type
-        description: "Plan type"
-      - name: company_size
-        description: "Company size"
-      - name: new_users
-        description: "Number of new users"
-
-  - name: fct_dashboard_metrics
-    description: "Aggregated daily metrics for the dashboard"
-    columns:
-      - name: date_day
-        description: "Date"
-      - name: plan_type
-        description: "Subscription plan"
-      - name: company_size
-        description: "Company size"
-      - name: active_users
-        description: "Number of unique active users on that day"
-      - name: total_events
-        description: "Total events on that day"
-      - name: new_users
-        description: "Number of new users on that day"
-      - name: active_rate
-        description: "Percentage of users who were active on that day"
+        description: "Number of distinct active days for the user (from int_user_activity.active_days)."
 
   - name: dim_date
-    description: "Date dimension table"
+    description: "Daily calendar dimension table from 2020-01-01 through the current date."
     columns:
       - name: date_day
-        description: "Date"
+        description: "Calendar date."
+        data_tests:
+          - unique
+          - not_null
       - name: year
-        description: "Year"
+        description: "Calendar year."
       - name: month
-        description: "Month"
+        description: "Calendar month (1-12)."
       - name: quarter
-        description: "Quarter"
+        description: "Calendar quarter (1-4)."
       - name: month_start
-        description: "First day of the month"
+        description: "First day of the calendar month."
+      - name: is_today
+        description: "Boolean indicating whether date_day equals current_date."
+      - name: is_this_month
+        description: "Boolean indicating whether date_day falls in the current month."
+
+  - name: fct_daily_active_users
+    description: "Incremental event-level activity fact table used for DAU and feature usage analytics."
+    columns:
+      - name: event_id
+        description: "Unique identifier for each event."
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "User who performed the event."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: event_date
+        description: "Date the event occurred."
+        data_tests:
+          - not_null
+      - name: event_type
+        description: "Action type."
+      - name: feature_name
+        description: "Product feature used."
+
+  - name: fct_daily_new_users
+    description: "Daily count of new user signups joined to the date dimension."
+    columns:
+      - name: date_day
+        description: "Calendar date."
+        data_tests:
+          - unique
+          - not_null
+      - name: new_users
+        description: "Number of users who signed up on date_day."
+        data_tests:
+          - not_null
+
+  - name: fct_dashboard_metrics
+    description: "Daily count of distinct active users joined to the date dimension for dashboard reporting."
+    columns:
+      - name: date_day
+        description: "Calendar date."
+        data_tests:
+          - unique
+          - not_null
+      - name: active_users
+        description: "Number of unique active users on date_day."
+        data_tests:
+          - not_null

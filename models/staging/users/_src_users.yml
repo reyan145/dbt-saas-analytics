@@ -1,8 +1,14 @@
+version: 2
+
 sources:
   - name: saas
-    database: dbt-saas-analytics
-    schema: saas_analytics
+    database: "{{ env_var('DBT_BIGQUERY_PROJECT', target.project) }}"
+    schema: "{{ env_var('DBT_SOURCE_DATASET', target.schema) }}"
+    description: "Raw SaaS tables loaded via dbt seed (or overridden with DBT_BIGQUERY_PROJECT / DBT_SOURCE_DATASET)."
     tables:
       - name: users
+        description: "Raw user signup and account attribute records."
       - name: events
+        description: "Raw product usage and feature interaction events."
       - name: subscriptions
+        description: "Raw user subscription lifecycle records."
